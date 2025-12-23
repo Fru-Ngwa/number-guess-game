@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .game {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .low { background: #3498db; color: white; }
+        .high { background: #e74c3c; color: white; }
+        .correct { background: #2ecc71; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="game">
+    <h2>Guess My Number</h2>
+    <p>Think of a number between <b>1 and 100</b></p>
+    <h3 id="guess">Is your number 50?</h3>
+
+    <button class="low" onclick="tooLow()">Too Low</button>
+    <button class="high" onclick="tooHigh()">Too High</button>
+    <button class="correct" onclick="correct()">Correct</button>
+</div>
+
+<script>
+    let low = 1;
+    let high = 100;
+    let guess = Math.floor((low + high) / 2);
+
+    function updateGuess() {
+        guess = Math.floor((low + high) / 2);
+        document.getElementById("guess").innerText =
+            "Is your number " + guess + "?";
+    }
+
+    function tooLow() {
+        low = guess + 1;
+        updateGuess();
+    }
+
+    function tooHigh() {
+        high = guess - 1;
+        updateGuess();
+    }
+
+    function correct() {
+        document.getElementById("guess").innerText =
+            "I guessed it! 😎";
+    }
+</script>
+
+</body>
+</html>
